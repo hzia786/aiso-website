@@ -2,6 +2,12 @@
 
 Modern, SEO-oriented static site for **All-in-One Speed Optimizer**.
 
+<p align="center">
+  <img src="website/assets/brand/icon-256.png" width="128" alt="AISO"/>
+</p>
+
+# All-in-One Speed Optimizer
+
 ## Stack
 
 | Layer | Technology |
