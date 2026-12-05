@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download — All-in-One Speed Optimizer</title>
+  <meta name="description" content="Download AISO Free from GitHub. Buy Pro via Polar and get the Pro extension after payment." />
+  <link rel="canonical" href="https://aiso-website.booking-swaylimo.workers.dev/download/" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="../index.html"><span class="logo-mark">AO</span> AISO</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <ul class="nav-links" id="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+        <li><a href="index.html" aria-current="page">Download</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main" class="container" style="padding:3rem 0 4rem">
+    <h1 class="section-title">Download</h1>
+    <p class="section-sub">Free is open on GitHub. Pro is delivered after Polar checkout. <a href="verify.html">Verify a license key</a>.</p>
+    <div class="grid-2">
+      <article class="price-card">
+        <h2>Free</h2>
+        <p style="color:var(--text-muted)">Page cache, minify, Cloudflare manual purge, Safe Mode.</p>
+        <p class="price">$0</p>
+        <a class="btn btn-ghost" id="btn-free" href="https://github.com/hzia786/aiso-website/releases/latest" rel="noopener">Download Free on GitHub</a>
+        <p style="margin-top:1rem;font-size:.85rem;color:var(--text-muted)">Opens the latest GitHub Release. Install the Free ZIP via WordPress → Plugins → Upload.</p>
+      </article>
+      <article class="price-card featured">
+        <span class="tag">Polar</span>
+        <h2>Pro</h2>
+        <p style="color:var(--text-muted)">Delay JS, unused CSS, preload, auto Cloudflare, license key.</p>
+        <p class="price">$39 <small>/ site</small></p>
+        <a class="btn btn-primary" id="btn-pro" href="#">Buy Pro with Polar</a>
+        <p style="margin-top:1rem;font-size:.85rem;color:var(--text-muted)">Secure checkout on Polar. After payment you get download access and return to our success page.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© <span data-year></span> AISO</span>
+      <a href="../legal/refund.html">Refunds</a>
+    </div>
+  </footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      var c = window.AISO_CONFIG || {};
+      var free = document.getElementById('btn-free');
+      var pro = document.getElementById('btn-pro');
+      if (free && c.freeDownloadUrl) free.href = c.freeDownloadUrl;
+      if (pro && c.polarCheckoutUrl) {
+        pro.href = c.polarCheckoutUrl;
+        pro.rel = 'noopener';
+      }
+    })();
+  </script>
+</body>
+</html>

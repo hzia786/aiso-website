@@ -43,7 +43,7 @@
         <li><a href="features.html">Features</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="blog/index.html">Blog</a></li>
-        <li><a href="pricing.html" class="btn btn-primary">Get Pro</a></li>
+        <li><a href="download/index.html" class="btn btn-primary">Download</a></li>
       </ul>
     </div>
   </header>
@@ -59,8 +59,9 @@
             asset optimization, and a clear Free vs Pro model — modular, Safe Mode capable, and built for agencies.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="pricing.html">View pricing</a>
-            <a class="btn btn-ghost" href="features.html">Explore features</a>
+            <a class="btn btn-primary" id="btn-pro" href="download/index.html">Get Pro</a>
+            <a class="btn btn-ghost" id="btn-free" href="download/index.html">Download Free</a>
+            <a class="btn btn-ghost" href="features.html">Features</a>
           </div>
           <div class="hero-meta">
             <span><strong>Free</strong> page cache &amp; minify</span>
@@ -184,8 +185,10 @@ Safe Mode      ✓ Always</pre>
     </div>
   </footer>
 
+  <script src="js/config.js"></script>
   <script src="js/articles.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/commerce.js"></script>
   <script>
     (function () {
       var root = document.getElementById('home-articles');

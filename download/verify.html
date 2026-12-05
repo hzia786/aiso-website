@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify license — All-in-One Speed Optimizer</title>
+  <meta name="description" content="Check whether your AISO Pro license key is valid and which site it is bound to." />
+  <meta name="robots" content="noindex" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="../index.html"><span class="logo-mark">AO</span> AISO</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Download</a></li>
+        <li><a href="verify.html" aria-current="page">Verify license</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="container" style="padding:3rem 0 4rem;max-width:32rem">
+    <h1 class="section-title">Verify license key</h1>
+    <p class="section-sub">Checks your key against the AISO License Server (signature, status, site binding).</p>
+
+    <form id="verify-form" class="card">
+      <div class="form-row">
+        <label for="license">License key</label>
+        <input id="license" name="license" required placeholder="AISO-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" />
+      </div>
+      <div class="form-row">
+        <label for="site">Website URL (optional)</label>
+        <input id="site" name="site" type="url" placeholder="https://yoursite.com" />
+        <p class="description" style="color:var(--text-muted);font-size:.85rem;margin:.35rem 0 0">If set, verifies the key is allowed on this site.</p>
+      </div>
+      <button type="submit" class="btn btn-primary" id="verify-btn">Verify</button>
+    </form>
+
+    <div id="result" class="card" style="margin-top:1.25rem;display:none" role="status"></div>
+
+    <p style="margin-top:2rem;color:var(--text-muted);font-size:.9rem">
+      Production sites should activate inside WordPress: <strong>Speed Optimizer → Settings → Activate</strong>.
+      This page is for support checks only.
+    </p>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('verify-form');
+      var result = document.getElementById('result');
+      var btn = document.getElementById('verify-btn');
+
+      function normalizeKey(k) {
+        k = String(k || '').toUpperCase().replace(/\s+/g, '');
+        var hex = k.replace(/^AISO/, '').replace(/[^A-F0-9]/g, '');
+        if (hex.length === 24) {
+          return 'AISO-' + hex.slice(0, 8) + '-' + hex.slice(8, 16) + '-' + hex.slice(16, 24);
+        }
+        return k;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var key = normalizeKey(document.getElementById('license').value);
+        var site = (document.getElementById('site').value || '').trim();
+        var api = (window.AISO_CONFIG && window.AISO_CONFIG.licenseApiUrl) || '';
+
+        result.style.display = 'block';
+
+        if (!/^AISO-[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}$/.test(key)) {
+          result.innerHTML = '<p style="color:#f87171;margin:0"><strong>Invalid format.</strong> Expected AISO-XXXXXXXX-XXXXXXXX-XXXXXXXX</p>';
+          return;
+        }
+
+        if (!api || api.indexOf('YOUR_') !== -1) {
+          result.innerHTML =
+            '<p style="margin:0"><strong>Format OK:</strong> <code>' + key + '</code></p>' +
+            '<p style="color:var(--text-muted);margin:.75rem 0 0">Remote verification is not configured. Set <code>licenseApiUrl</code> in <code>js/config.js</code> to your License Server, e.g. <code>https://your-sales-site.com/wp-json/aiso-license/v1</code>.</p>';
+          return;
+        }
+
+        btn.disabled = true;
+        result.innerHTML = '<p style="margin:0;color:var(--text-muted)">Checking with license server…</p>';
+
+        var body = new URLSearchParams();
+        body.set('license', key);
+        if (site) body.set('site', site);
+
+        fetch(api.replace(/\/$/, '') + '/check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
+          body: body.toString()
+        })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            var j = res.j || {};
+            var valid = !!j.valid || j.status === 'valid';
+            result.innerHTML =
+              '<p style="margin:0"><strong>Status:</strong> ' + (valid ? 'Valid' : 'Invalid') + '</p>' +
+              '<p style="color:var(--text-muted);margin:.5rem 0 0">' + (j.message || '') + '</p>' +
+              (j.expires ? '<p style="color:var(--text-muted);margin:.5rem 0 0">Expires: ' + j.expires + '</p>' : '');
+          })
+          .catch(function (err) {
+            result.innerHTML = '<p style="color:#f87171;margin:0">Could not reach license server. Check CORS and <code>licenseApiUrl</code>.</p>';
+          })
+          .finally(function () { btn.disabled = false; });
+      });
+    })();
+  </script>
+</body>
+</html>
