@@ -54,6 +54,7 @@ a:hover { text-decoration: underline; }
   display: flex; align-items: center; gap: .6rem;
   font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.05rem;
 }
+.logo-img { width: 34px; height: 34px; border-radius: 10px; display: block; }
 .logo-mark {
   width: 34px; height: 34px; border-radius: 10px;
   background: var(--brand-grad);
