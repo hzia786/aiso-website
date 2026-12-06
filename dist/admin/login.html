@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin login — All-in-One Speed Optimizer</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <main class="container" style="max-width:420px;padding:4rem 1rem">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem">
+        <img src="../assets/brand/icon.svg" width="40" height="40" alt="" style="border-radius:10px" />
+        <div>
+          <strong>Admin login</strong>
+          <div style="color:var(--text-muted);font-size:.85rem">All-in-One Speed Optimizer</div>
+        </div>
+      </div>
+      <form id="login-form">
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input type="password" id="password" required autocomplete="current-password" />
+        </div>
+        <div id="turnstile-wrap" class="form-row"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Log in</button>
+      </form>
+      <p id="msg" style="margin-top:1rem;color:var(--text-muted);font-size:.9rem" role="status"></p>
+    </div>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/admin-auth.js"></script>
+  <script>
+    (function () {
+      if (window.AISOAdminAuth.sessionValid()) {
+        location.replace(new URLSearchParams(location.search).get('next') || 'index.html');
+        return;
+      }
+      AISOAdminAuth.mountTurnstile('turnstile-wrap');
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('msg');
+        msg.style.color = 'var(--text-muted)';
+        msg.textContent = 'Checking…';
+        AISOAdminAuth.login(
+          document.getElementById('password').value,
+          AISOAdminAuth.getTurnstileToken()
+        ).then(function (res) {
+          if (res.ok) {
+            location.replace(new URLSearchParams(location.search).get('next') || 'index.html');
+          } else {
+            msg.style.color = '#f87171';
+            msg.textContent = res.message || 'Login failed';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

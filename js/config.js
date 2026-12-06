@@ -27,14 +27,13 @@ window.AISO_CONFIG = {
   admin: {
     sessionHours: 12,
     /** Cloudflare Turnstile SITE key only (public) */
-    turnstileSiteKey: '0x4AAAAAAGiOEgAxC21SHLrX
-',
+    turnstileSiteKey: '',
     /** Full verify URL */
     verifyEndpoint: 'https://aiso-website.booking-swaylimo.workers.dev/verify',
     /**
      * Local-only fallback when Worker is unreachable.
      * Leave empty in production when Worker secrets are configured.
      */
-    password: 'X15oO54mgTDiAler16Q40azI2026'
+    password: ''
   }
 };
