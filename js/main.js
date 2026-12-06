@@ -1,5 +1,5 @@
 /**
- * AISO site interactions — nav, reveal, article loading.
+ * AiSpeedo site interactions — nav, reveal, article loading.
  */
 (function () {
   'use strict';

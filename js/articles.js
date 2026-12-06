@@ -18,7 +18,7 @@
       updatedAt: '2026-01-15T10:00:00.000Z',
       status: 'published',
       tags: ['cloudflare', 'caching', 'wordpress'],
-      content: `<p>WordPress sites often struggle when origin and CDN caches drift out of sync. <strong>All-in-One Speed Optimizer (AISO)</strong> treats disk page cache and Cloudflare as coordinated layers.</p>
+      content: `<p>WordPress sites often struggle when origin and CDN caches drift out of sync. <strong>AiSpeedo (AISO)</strong> treats disk page cache and Cloudflare as coordinated layers.</p>
 <h2>Origin disk cache</h2>
 <p>Eligible HTML responses are stored on disk under your uploads cache directory. Logged-in users, carts, and admin requests are never cached.</p>
 <h2>Cloudflare edge rules</h2>

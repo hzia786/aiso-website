@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Admin — AISO Articles</title>
+  <title>Admin — Articles</title>
   <meta name="robots" content="noindex,nofollow" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
@@ -16,6 +16,7 @@
         <a href="index.html" class="active">Articles</a>
         <a href="../blog/index.html">View blog</a>
         <a href="../index.html">Marketing site</a>
+        <a href="#" id="aiso-admin-logout">Log out</a>
       </nav>
       <p style="margin-top:2rem;font-size:.8rem;color:var(--text-muted)">Demo admin stores posts in this browser (localStorage). Schedule a future <strong>Publish at</strong> time to release periodically.</p>
     </aside>
@@ -82,7 +83,10 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/admin-auth.js"></script>
   <script src="../js/articles.js"></script>
+  <script>if (!AISOAdminAuth.requireAuth('login.html')) { /* redirect */ }</script>
   <script>
     (function () {
       function toast(msg) {
@@ -192,6 +196,8 @@
 
       clearForm();
       renderTable();
+      var lo = document.getElementById('aiso-admin-logout');
+      if (lo) lo.addEventListener('click', function (e) { e.preventDefault(); AISOAdminAuth.logout(); });
     })();
   </script>
 </body>

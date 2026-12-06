@@ -1,8 +1,8 @@
 # Downloads: GitHub (Free) + Polar (Pro)
 
 Live sites:
-- Cloudflare: https://aiso-website.booking-swaylimo.workers.dev
-- GitHub Pages: https://hzia786.github.io/aiso-website/
+- Cloudflare: https://aispeedo.com
+- GitHub Pages: https://aispeedo.com/
 
 ## 1. Free plugin on GitHub Releases
 
@@ -26,7 +26,7 @@ Default is `/releases/latest` which always opens the newest release page.
 Yes, but GitHub Releases is better for versioning. On Cloudflare Pages/Workers you could put the ZIP in `/downloads/free.zip` and set:
 
 ```js
-freeDownloadUrl: 'https://aiso-website.booking-swaylimo.workers.dev/downloads/free.zip',
+freeDownloadUrl: 'https://aispeedo.com/downloads/free.zip',
 ```
 
 Never put the **Pro** ZIP in a public folder on Cloudflare or GitHub.
@@ -41,7 +41,7 @@ Never put the **Pro** ZIP in a public folder on Cloudflare or GitHub.
 4. **Catalog → Checkout Links** → New link → select AISO Pro
 5. Set **Success URL**:
    ```
-   https://aiso-website.booking-swaylimo.workers.dev/download/success.html?checkout_id={CHECKOUT_ID}
+   https://aispeedo.com/download/success.html?checkout_id={CHECKOUT_ID}
    ```
 6. Copy the Checkout Link URL (e.g. `https://buy.polar.sh/polar_cl_...`)
 7. Paste into `js/config.js`:

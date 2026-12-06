@@ -1,12 +1,6 @@
 # AISO Marketing Website
 
-Modern, SEO-oriented static site for **All-in-One Speed Optimizer**.
-
-<p align="center">
-  <img src="website/assets/brand/icon-256.png" width="128" alt="AISO"/>
-</p>
-
-# All-in-One Speed Optimizer
+Modern, SEO-oriented static site for **AiSpeedo**.
 
 ## Stack
 
@@ -51,4 +45,4 @@ Posts are stored in **browser localStorage** for this demo (no server required).
 
 Upload the `website/` folder to any static host (Netlify, Cloudflare Pages, GitHub Pages, nginx).
 
-Replace `https://example.com` in canonicals / sitemap with your real domain.
+Replace `https://aispeedo.com` in canonicals / sitemap with your real domain.
