@@ -1,5 +1,6 @@
 /**
- * All-in-One Speed Optimizer — site config
+ * All-in-One Speed Optimizer — public site config (safe to commit).
+ * NEVER put Turnstile SECRET keys here. GitGuardian will flag them.
  * Domain: https://aispeedo.com
  */
 window.AISO_CONFIG = {
@@ -17,13 +18,22 @@ window.AISO_CONFIG = {
   licenseApiUrl: '',
 
   /**
-   * Protected blog admin (/admin/)
-   * Change password before production. Optional Cloudflare Turnstile keys.
+   * Blog admin (/admin/). Password is checked by the Worker (preferred)
+   * or locally only for offline demos.
+   *
+   * verifyEndpoint MUST be a full URL ending with /verify, e.g.:
+   *   https://aiso-website.booking-swaylimo.workers.dev/verify
    */
   admin: {
-    password: 'X15oO54mgTDiAler16Q40azI2026',
     sessionHours: 12,
-    turnstileSiteKey: '0x4AAAAAAGiOEgAxC21SHLrX',
-    verifyEndpoint: '0x4AAAAAAGiOEsmC1CTkcPvxKrZK-YpV5tM'
+    /** Cloudflare Turnstile SITE key only (public) */
+    turnstileSiteKey: '',
+    /** Full verify URL */
+    verifyEndpoint: 'https://aiso-website.booking-swaylimo.workers.dev/verify',
+    /**
+     * Local-only fallback when Worker is unreachable.
+     * Leave empty in production when Worker secrets are configured.
+     */
+    password: ''
   }
 };

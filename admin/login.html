@@ -26,37 +26,32 @@
         <div id="turnstile-wrap" class="form-row"></div>
         <button type="submit" class="btn btn-primary" style="width:100%">Log in</button>
       </form>
-      <p id="msg" style="margin-top:1rem;color:var(--text-muted);font-size:.9rem"></p>
-      <p style="margin-top:1.25rem;font-size:.8rem;color:var(--text-muted)">
-        Configure password and Cloudflare Turnstile in <code>js/config.js</code>.
-        Author: <a href="https://seoxoom.com" rel="noopener">Hassan Zia</a>
-      </p>
+      <p id="msg" style="margin-top:1rem;color:var(--text-muted);font-size:.9rem" role="status"></p>
     </div>
   </main>
   <script src="../js/config.js"></script>
   <script src="../js/admin-auth.js"></script>
   <script>
     (function () {
-      if (AISOAdminAuth.sessionValid()) {
-        var n = new URLSearchParams(location.search).get('next') || 'index.html';
-        location.replace(n);
+      if (window.AISOAdminAuth.sessionValid()) {
+        location.replace(new URLSearchParams(location.search).get('next') || 'index.html');
         return;
       }
       AISOAdminAuth.mountTurnstile('turnstile-wrap');
       document.getElementById('login-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var msg = document.getElementById('msg');
+        msg.style.color = 'var(--text-muted)';
         msg.textContent = 'Checking…';
         AISOAdminAuth.login(
           document.getElementById('password').value,
           AISOAdminAuth.getTurnstileToken()
         ).then(function (res) {
           if (res.ok) {
-            var next = new URLSearchParams(location.search).get('next') || 'index.html';
-            location.replace(next);
+            location.replace(new URLSearchParams(location.search).get('next') || 'index.html');
           } else {
-            msg.textContent = res.message || 'Login failed';
             msg.style.color = '#f87171';
+            msg.textContent = res.message || 'Login failed';
           }
         });
       });

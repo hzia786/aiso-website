@@ -49,7 +49,7 @@
 <h2>Unlock Pro when automation matters</h2>
 <p>Pro adds delay JS, CSS aggregation, critical CSS path, remove unused CSS, marketing-parameter cache keys, viewport prefetch, preloading, database cleanup, and automatic Cloudflare purge.</p>
 <h2>Licensing model</h2>
-<p>One Pro license activates on one website via the AISO License Server. ThemeForest purchase codes and Stripe Checkout can both issue keys with PDF invoices.</p>`
+<p>One Pro license activates on one website via the AISO License Server. Polar purchase codes and Stripe Checkout can both issue keys with PDF invoices.</p>`
     },
     {
       id: 'safe-mode-and-compatibility',

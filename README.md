@@ -1,48 +1,43 @@
-# AISO Marketing Website
+# All-in-One Speed Optimizer
 
-Modern, SEO-oriented static site for **AiSpeedo**.
+<p align="center">
+  <img src="assets/brand/icon-256.png" width="128" alt="All-in-One Speed Optimizer"/>
+</p>
 
-## Stack
+**Website:** [https://aispeedo.com](https://aispeedo.com)  
+**Author:** [Hassan Zia](https://seoxoom.com) · support@aispeedo.com
 
-| Layer | Technology |
-|-------|------------|
-| Markup | Semantic **HTML5** |
-| Design | **CSS** (no framework lock-in) |
-| Behaviour | **JavaScript** (articles, admin, nav) |
+WordPress performance: page cache, Cloudflare, minify, Pro upgrades via **Polar** (not ThemeForest).
 
-**Note:** C++ and server-side Java are not used for this marketing site. Browser sites are HTML/CSS/JS. Product licensing backends already use **PHP** (WordPress License Server). A Java microservice could be added later for a remote blog API if you outgrow localStorage.
+## Free plugin
 
-## Pages
+Download releases or WordPress.org (when live).
 
-- `index.html` — product home (SoftwareApplication schema)
-- `features.html` — Free / Pro feature map
-- `pricing.html` — pricing + activation steps
-- `blog/` — article index + reader (`Article` JSON-LD)
-- `admin/` — create, edit, schedule, delete posts (**noindex**)
+## Pro + license
 
-## Admin & scheduled posts
+1. Customer pays on **Polar**.
+2. Polar benefits deliver **Pro ZIP** + optional license key email.
+3. Or License Server webhook creates a signed key and emails Pro attachment.
+4. Keep Pro private: private GitHub release or Polar file benefit only — never public repo.
 
-1. Open `/admin/index.html` in a browser.
-2. Write semantic HTML in the body field (`<h2>`, `<p>`, `<ul>`, …).
-3. Set **Publish at**:
-   - **Now or past** → appears on the public blog immediately.
-   - **Future** → status becomes **scheduled**; blog shows it only after that time.
-4. **Draft** never appears publicly.
+## Admin blog
 
-Posts are stored in **browser localStorage** for this demo (no server required). For production multi-author hosting, connect the same fields to your License Server / CMS API.
+- Login: `/admin/login.html`
+- Turnstile **site** key in `js/config.js` only
+- Turnstile **secret** + admin password = Cloudflare Worker secrets (never commit)
+- Verify URL: `https://YOUR_WORKER.workers.dev/verify`
 
-## SEO checklist included
+### Rotate leaked Turnstile secret
 
-- Unique titles & meta descriptions  
-- Canonical hints  
-- Open Graph basics on home  
-- `robots.txt` (blocks `/admin/`)  
-- `sitemap.xml`  
-- Semantic landmarks (`header`, `main`, `article`, `footer`)  
-- JSON-LD for product and articles  
+1. Cloudflare Dashboard → Turnstile → rotate/create new secret
+2. `wrangler secret put TURNSTILE_SECRET`
+3. Remove secret from any Git history / GitHub purge
+4. Update site key in config if you created a new widget
 
-## Deploy
+## Cloudflare Access (recommended)
 
-Upload the `website/` folder to any static host (Netlify, Cloudflare Pages, GitHub Pages, nginx).
+Zero Trust → Access → Application → Self-hosted → include path `/admin*` on aispeedo.com.
 
-Replace `https://aispeedo.com` in canonicals / sitemap with your real domain.
+## Brand
+
+![Banner](assets/brand/banner-1544x500.png)
