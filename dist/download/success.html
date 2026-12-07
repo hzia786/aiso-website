@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thank you — Pro purchase successful | AISO</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Your AiSpeedo Pro purchase was successful. Download instructions and license activation." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="../index.html"><img class="logo-img" src="../assets/brand/icon.svg" width="34" height="34" alt="" /><span>AiSpeedo</span></a>
+    </div>
+  </header>
+  <main class="container" style="padding:3.5rem 0 4rem;max-width:40rem">
+    <p class="eyebrow">Payment received</p>
+    <h1 class="section-title">Thank you for purchasing AISO Pro</h1>
+    <p class="section-sub">Your order is confirmed. Complete these steps to install and activate.</p>
+
+    <div class="card" style="margin-bottom:1.25rem">
+      <h2 style="margin-top:0;font-size:1.15rem">1. Download the plugins</h2>
+      <p style="color:var(--text-muted)">You will also receive an email with download links if you attached <strong>File</strong> benefits to the product. Use both packages:</p>
+      <ul style="color:var(--text-muted)">
+        <li><strong>Free core</strong> — <code>all-in-one-speed-optimizer</code></li>
+        <li><strong>Pro extension</strong> — <code>all-in-one-speed-optimizer-pro</code></li>
+      </ul>
+      <p style="color:var(--text-muted);font-size:.9rem">If files are not in the email yet, check your purchase confirmation email or customer portal.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:1.25rem">
+      <h2 style="margin-top:0;font-size:1.15rem">2. Install in WordPress</h2>
+      <ol style="color:var(--text-muted)">
+        <li>Plugins → Add New → Upload Plugin → install Free, then Pro.</li>
+        <li>Activate both plugins.</li>
+      </ol>
+    </div>
+
+    <div class="card" style="margin-bottom:1.25rem">
+      <h2 style="margin-top:0;font-size:1.15rem">3. Activate your license</h2>
+      <p style="color:var(--text-muted)">If Polar issued a <strong>license key benefit</strong>, copy it from the email or Polar portal.</p>
+      <ol style="color:var(--text-muted)">
+        <li>WordPress → <strong>Speed Optimizer → Settings</strong></li>
+        <li>Paste the key → <strong>Activate</strong> (one site per key)</li>
+      </ol>
+      <p style="color:var(--text-muted);font-size:.9rem">Configure <code>AISO_LICENSE_API</code> on the site if you run the AISO License Server.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem">Need help?</h2>
+      <p style="color:var(--text-muted);margin:0">Read the <a href="../legal/refund.html">Refund Policy</a> (30 days on direct Polar sales) or contact support with your order ID.</p>
+    </div>
+
+    <p style="margin-top:2rem">
+      <a class="btn btn-primary" href="../features.html">View features</a>
+      <a class="btn btn-ghost" href="../index.html">Back home</a>
+    </p>
+    <p id="checkout-meta" class="meta" style="margin-top:1.5rem;color:var(--text-muted);font-size:.85rem"></p>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get('checkout_id');
+      var el = document.getElementById('checkout-meta');
+      if (id && el) el.textContent = 'Checkout reference: ' + id;
+    })();
+  </script>
+</body>
+</html>

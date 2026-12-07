@@ -14,29 +14,21 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "All-in-One Speed Optimizer Pro",
+    "name": "AI Speed Optimizer",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "WordPress 6.0 or higher",
     "url": "https://aispeedo.com/pricing.html",
-    "author": {
-      "@type": "Person",
-      "name": "Hassan Zia",
-      "url": "https://seoxoom.com"
-    },
+    "author": { "@type": "Person", "name": "Hassan Zia", "url": "https://seoxoom.com" },
     "offers": {
-      "@type": "Offer",
-      "price": "39.00",
+      "@type": "AggregateOffer",
+      "lowPrice": "0",
+      "highPrice": "139.00",
       "priceCurrency": "USD",
+      "offerCount": 4,
       "availability": "https://schema.org/InStock",
-      "url": "https://aispeedo.com/pricing.html",
-      "priceValidUntil": "2027-12-31",
-      "seller": {
-        "@type": "Organization",
-        "name": "AiSpeedo",
-        "url": "https://aispeedo.com"
-      }
+      "url": "https://aispeedo.com/pricing.html"
     },
-    "description": "Pro license for All-in-One Speed Optimizer: advanced JS/CSS optimization, preload, and Cloudflare automation. One site per license."
+    "description": "AI Speed Optimizer Pro yearly plans: Personal, Business, and Agency for WordPress performance."
   }
   </script>
 </head>
@@ -44,7 +36,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="logo" href="index.html"><img class="logo-img" src="assets/brand/icon.svg" width="34" height="34" alt="" /><span>AiSpeedo</span></a>
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/brand/icon.svg" width="34" height="34" alt="" /><span>AI Speed</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <ul class="nav-links" id="site-nav">
         <li><a href="index.html">Home</a></li>
@@ -55,47 +47,85 @@
     </div>
   </header>
   <main id="main" class="container" style="padding:3rem 0 4rem">
-    <h1 class="section-title">Simple pricing</h1>
-    <p class="section-sub">Free never expires. Pro is sold via Polar — one license per website.</p>
-    <div class="grid-2">
+    <h1 class="section-title">Find the right plan for you</h1>
+    <p class="section-sub">Free forever for core caching. Pro is a <strong>yearly subscription</strong>—choose how many sites you need. Renew to keep Pro features active.</p>
+
+    <div class="grid-2" style="margin-bottom:1.5rem">
       <article class="price-card">
         <h2>Free</h2>
         <p class="price">$0 <small>forever</small></p>
         <ul>
-          <li>Disk page cache &amp; manual purge</li>
+          <li>Disk page cache &amp; purge</li>
           <li>HTML / CSS / JS minify</li>
           <li>Defer JavaScript</li>
-          <li>Native lazy load &amp; font optimisations</li>
+          <li>Lazy load &amp; font optimisations</li>
           <li>Cloudflare connect &amp; manual purge</li>
           <li>Diagnostics, logs, Safe Mode</li>
         </ul>
-        <a class="btn btn-ghost" id="btn-free" href="download/index.html" rel="noopener">Download Free</a>
+        <a class="btn btn-ghost" id="btn-free" href="download/index.html">Download Free</a>
       </article>
-      <article class="price-card featured">
-        <span class="tag">Most popular</span>
-        <h2>Pro</h2>
-        <p class="price">$39 <small>/ site</small></p>
+      <article class="price-card">
+        <h2>Personal</h2>
+        <p class="price">$29 <small>/ year</small></p>
+        <p class="aiso-meta">Perfect for single-site owners</p>
         <ul>
-          <li>Everything in Free</li>
-          <li>Delay JS · CSS aggregate · Critical CSS</li>
+          <li>Support &amp; updates for <strong>1 site</strong></li>
+          <li>Standard support</li>
+          <li>Smart lazy load</li>
+          <li>Delay JavaScript</li>
+          <li>Defer JavaScript</li>
           <li>Remove unused CSS</li>
           <li>Ignore marketing parameters</li>
-          <li>Viewport prefetch · cache preload</li>
-          <li>Auto Cloudflare purge &amp; rules</li>
-          <li>Database cleanup</li>
-          <li>Priority support (seller terms)</li>
         </ul>
-        <a class="btn btn-primary" id="btn-pro" href="download/index.html">Buy Pro</a>
+        <a class="btn btn-primary js-buy-pro" data-plan="personal" href="download/index.html">Get started</a>
       </article>
     </div>
+
+    <div class="grid-2">
+      <article class="price-card featured">
+        <span class="tag">Best value</span>
+        <h2>Business</h2>
+        <p class="price">$59 <small>/ year</small></p>
+        <p class="aiso-meta">Best for freelancers &amp; multi-site projects</p>
+        <ul>
+          <li>Support &amp; updates for <strong>50 sites</strong></li>
+          <li>Priority support</li>
+          <li>Smart lazy load</li>
+          <li>Delay JavaScript</li>
+          <li>Defer JavaScript</li>
+          <li>Remove unused CSS</li>
+          <li>Ignore marketing parameters</li>
+          <li>Preload, auto Cloudflare tools, DB cleanup</li>
+        </ul>
+        <a class="btn btn-primary js-buy-pro" data-plan="business" href="download/index.html">Get started</a>
+      </article>
+      <article class="price-card">
+        <h2>Agency</h2>
+        <p class="price">$139 <small>/ year</small></p>
+        <p class="aiso-meta">Built to scale for agencies &amp; teams</p>
+        <ul>
+          <li>Support &amp; updates for <strong>500 client sites</strong></li>
+          <li>Premium support</li>
+          <li>Smart lazy load</li>
+          <li>Delay JavaScript</li>
+          <li>Defer JavaScript</li>
+          <li>Remove unused CSS</li>
+          <li>Ignore marketing parameters</li>
+          <li>All Pro automation features</li>
+        </ul>
+        <a class="btn btn-primary js-buy-pro" data-plan="agency" href="download/index.html">Get started</a>
+      </article>
+    </div>
+
     <section id="buy" style="margin-top:3rem">
-      <h2 class="section-title">How activation works</h2>
+      <h2 class="section-title">How Pro subscriptions work</h2>
       <ol class="prose">
-        <li>Install Free + Pro plugins on your WordPress site.</li>
-        <li>Purchase via Polar. You receive a license key and Pro plugin download by email.</li>
-        <li>Open <strong>Speed Optimizer → Settings</strong>, paste the key, click <strong>Activate</strong>.</li>
-        <li>One key binds to one site URL. Deactivate before moving domains.</li>
+        <li>Install <strong>AI Speed Optimizer</strong> (free) and <strong>AI Speed Optimizer Pro</strong> on each site.</li>
+        <li>Choose <strong>Personal</strong>, <strong>Business</strong>, or <strong>Agency</strong> and checkout yearly via Polar.</li>
+        <li>Your plan’s site limit is your allowance (1 / 50 / 500). Activate Pro on sites within that limit—no per-site key hunt required when your subscription is active.</li>
+        <li>Before renewal, you receive a <strong>renewal email</strong>. If you do not renew, Pro features are cancelled at period end until you subscribe again.</li>
       </ol>
+      <p class="prose"><a href="https://aispeedo.com">aispeedo.com</a> · support@aispeedo.com</p>
     </section>
   </main>
   <footer class="site-footer">
@@ -115,7 +145,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span data-year></span> AISO</span>
+      <span>© <span data-year></span> AI Speed Optimizer</span>
       <a href="index.html">Home</a>
     <span>By <a href="https://seoxoom.com" rel="noopener">Hassan Zia</a></span></div>
   </footer>

@@ -1,3 +1,10 @@
+# Standalone auth-only Worker (optional).
+# Preferred: deploy from website/ root using ../wrangler.toml
+#   name = "aiso-website-booking-swaylimo"
+#   main = "src/index.js"
+#   compatibility_date = "2024-09-19"
+#   [assets] directory = "./dist" binding = "ASSETS"
+
 name = "aiso-admin-auth"
 main = "admin-auth-worker.js"
-compatibility_date = "2024-11-01"
+compatibility_date = "2024-09-19"
