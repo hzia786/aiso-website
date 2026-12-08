@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>License generator — AI Speed Optimizer</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <main class="container" style="max-width:640px;padding:3rem 1rem">
+    <div class="card">
+      <h1>License key generator</h1>
+      <p class="description">Admin only. Issues <code>AISO-XXXXXXXX-XXXXXXXX-XXXXXXXX</code> keys via your Cloudflare Worker KV. Requires login.</p>
+      <div class="form-row">
+        <label for="plan">Plan</label>
+        <select id="plan">
+          <option value="personal">Personal (1 site)</option>
+          <option value="business">Business (50 sites)</option>
+          <option value="agency">Agency (500 sites)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="email">Customer email</label>
+        <input id="email" type="email" placeholder="customer@example.com" />
+      </div>
+      <div class="form-row">
+        <label for="years">Years valid</label>
+        <input id="years" type="number" min="1" max="5" value="1" />
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-issue">Generate key</button>
+      <p id="out" style="margin-top:1rem;word-break:break-all"></p>
+      <p class="description"><a href="index.html">← Admin</a></p>
+    </div>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/admin-auth.js"></script>
+  <script>
+    if (!AISOAdminAuth.requireAuth('login.html')) { /* redirect */ }
+    document.getElementById('btn-issue').onclick = async function () {
+      var cfg = window.AISO_CONFIG || {};
+      var base = (cfg.licenseApiUrl || cfg.admin && cfg.admin.verifyEndpoint || '').replace(/\/verify$/, '').replace(/\/$/, '');
+      if (!base) {
+        // Default to same origin worker
+        base = location.origin;
+      }
+      var out = document.getElementById('out');
+      out.textContent = 'Requesting…';
+      try {
+        var r = await fetch(base + '/license/issue', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            plan: document.getElementById('plan').value,
+            email: document.getElementById('email').value,
+            years: parseInt(document.getElementById('years').value, 10) || 1,
+            admin_token: sessionStorage.getItem('aiso_admin_session_v1') || ''
+          })
+        });
+        var data = await r.json();
+        if (data.ok && data.key) {
+          out.innerHTML = '<strong>Key:</strong> <code>' + data.key + '</code><br>Expires: ' + (data.expires || '') +
+            '<br>Sites: ' + (data.sites || '') + '<br>Copy and email to the customer with the Pro ZIP.';
+        } else {
+          out.textContent = data.message || 'Failed. Deploy Worker /license/issue and LICENSE_KV binding.';
+        }
+      } catch (e) {
+        out.textContent = 'Error: ' + e.message + ' — is the Worker deployed with /license/issue?';
+      }
+    };
+  </script>
+</body>
+</html>

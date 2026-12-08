@@ -15,7 +15,7 @@ window.AISO_CONFIG = {
   polarCheckoutUrl: 'https://buy.polar.sh/YOUR_CHECKOUT_LINK_ID',
   polarSuccessPath: 'download/success.html',
   proDownloadUrl: '',
-  licenseApiUrl: '',
+  licenseApiUrl: 'https://aiso-website.booking-swaylimo.workers.dev',
 
   /**
    * Blog admin (/admin/). Password is checked by the Worker (preferred)

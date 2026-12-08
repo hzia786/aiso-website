@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation — AI Speed Optimizer</title>
+  <meta name="description" content="Setup guide for AI Speed Optimizer: disk page cache, Cloudflare CDN, optimization, Pro plans, and cache purging strategies." />
+  <link rel="canonical" href="https://aispeedo.com/docs.html" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/brand/icon.svg" width="34" height="34" alt="" /><span>AI Speed</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="docs.html" aria-current="page">Docs</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main" class="container prose" style="padding:3rem 0 4rem;max-width:800px">
+    <h1>Documentation</h1>
+    <p>AI Speed Optimizer is a full page cache and performance plugin for WordPress. This guide covers installation, caching, Cloudflare, optimization, Pro subscriptions, and advanced purge strategies.</p>
+
+    <h2>1. Install</h2>
+    <ol>
+      <li>Install <strong>AI Speed Optimizer</strong> from WordPress.org or upload the free ZIP.</li>
+      <li>Activate it under Plugins.</li>
+      <li>Open <strong>AI Speed Optimizer → Page Cache</strong> and enable disk cache.</li>
+      <li>Optional: install <strong>AI Speed Optimizer Pro</strong> and activate your yearly plan key under Settings.</li>
+    </ol>
+
+    <h2>2. Disk page cache</h2>
+    <p>Disk caching stores full HTML responses under <code>wp-content/cache/</code>. Anonymous visitors receive cached pages; logged-in users and sensitive paths are excluded by default.</p>
+    <ul>
+      <li>Exclude query strings, cookies, and URI patterns under exclusions.</li>
+      <li>Use <strong>Safe Mode</strong> to disable aggressive features if a conflict appears.</li>
+      <li>Only run one full-page cache plugin at a time.</li>
+    </ul>
+
+    <h2>3. Cloudflare (optional)</h2>
+    <ol>
+      <li>Create an API token with Zone Cache Purge and Cache Rules permissions.</li>
+      <li>Open <strong>CDN / Cloudflare</strong>, paste the token, select your zone.</li>
+      <li>Optional: create plugin cache rules and enable purge-on-local-clear (Pro).</li>
+    </ol>
+    <p>Works with Cloudflare Free, Pro, and Enterprise. Disk cache still helps when CDN is off.</p>
+
+    <h2>4. Optimization</h2>
+    <ul>
+      <li><strong>Free:</strong> minify HTML/CSS/JS, defer JS, native lazy load, font display.</li>
+      <li><strong>Pro:</strong> delay JS, remove unused CSS, ignore marketing parameters, preload, DB cleanup.</li>
+    </ul>
+
+    <h2>5. Advanced cache purging strategies</h2>
+    <table>
+      <thead><tr><th>Strategy</th><th>When to use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Full purge</strong></td><td>Theme/plugin update, design overhaul, bulk import</td></tr>
+        <tr><td><strong>Single URL</strong></td><td>One post or page edited</td></tr>
+        <tr><td><strong>Related purge</strong></td><td>Publish/update: post + home + archives</td></tr>
+        <tr><td><strong>Queue purge</strong></td><td>High traffic or shared hosting—spread work</td></tr>
+        <tr><td><strong>Cloudflare sync</strong></td><td>After local purge, clear matching edge URLs</td></tr>
+        <tr><td><strong>Bypass cookies</strong></td><td>Cart, login, membership—never cache those sessions</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Pro yearly plans</h2>
+    <ul>
+      <li><strong>Personal</strong> — $29/year · 1 site · standard support</li>
+      <li><strong>Business</strong> — $59/year · 50 sites · priority support</li>
+      <li><strong>Agency</strong> — $139/year · 500 sites · premium support</li>
+    </ul>
+    <p>Renewal emails are sent before expiry. If you do not renew, Pro features stop until you subscribe again. <a href="pricing.html">View pricing</a>.</p>
+
+    <h2>7. License keys without WordPress hosting</h2>
+    <p>Your marketing site can run on GitHub + Cloudflare Workers. Keys are issued by a Worker (<code>/license/issue</code>) and checked by the plugin via <code>/license/check</code>. See <a href="admin/licenses.html">License generator</a> (admin login required) and <code>workers/LICENSE_KV.md</code>.</p>
+
+    <h2>8. Support</h2>
+    <p>Email <a href="mailto:support@aispeedo.com">support@aispeedo.com</a> · Author <a href="https://seoxoom.com">Hassan Zia</a> · <a href="https://aispeedo.com">aispeedo.com</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© <span data-year></span> AI Speed Optimizer</span>
+      <a href="index.html">Home</a>
+      <span>By <a href="https://seoxoom.com" rel="noopener">Hassan Zia</a></span>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
